@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Shared score in KaiScore</title>
+<style>
+  :root { color-scheme: light dark; --page: #f4f6fa; --card: #fff; --text: #14181f; --soft: #5b6472; --blue: #0a70ed; }
+  @media (prefers-color-scheme: dark) { :root { --page: #0e1116; --card: #1a1f27; --text: #f2f4f8; --soft: #a4adbb; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--page); color: var(--text);
+         font: 17px/1.5 -apple-system, system-ui, sans-serif; }
+  main { max-width: 420px; padding: 36px 28px; border-radius: 24px; background: var(--card); text-align: center; }
+  svg { display: block; margin: 0 auto 20px; }
+  h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
+  p { margin: 0 0 16px; color: var(--soft); }
+  a { display: block; margin: 24px 0; padding: 14px 20px; border-radius: 14px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+    <circle cx="36" cy="36" r="36" fill="#0a70ed"/>
+    <g fill="#fff"><circle cx="46" cy="28" r="6.5"/><path d="M35 50c0-8 4.6-13 11-13s11 5 11 13z"/><circle cx="27" cy="27" r="8" stroke="#0a70ed" stroke-width="3"/><path d="M12 52c0-10 6-16 15-16s15 6 15 16z" stroke="#0a70ed" stroke-width="3"/></g>
+  </svg>
+  <div id="ready" hidden>
+    <h1>Someone shared a score with you</h1>
+    <p>Open it in KaiScore on an iPhone or iPad to see everyone's marks and add your own. You don't need an account.</p>
+    <a id="open" href="#">Open in KaiScore</a>
+    <p>If nothing happens, KaiScore isn't on this device. Install it, then open this link again.</p>
+  </div>
+  <div id="incomplete">
+    <h1>This link isn't complete</h1>
+    <p>Part of it may have been cut off. Ask for it again, and copy all of it.</p>
+  </div>
+</main>
+<script>
+  // The part after # is never sent to this website. It is only handed to the app.
+  function show() {
+    const token = location.hash.slice(1);
+    const isComplete = /^[A-Za-z0-9_-]{22,100}$/.test(token);
+    document.getElementById("ready").hidden = !isComplete;
+    document.getElementById("incomplete").hidden = isComplete;
+    if (isComplete) document.getElementById("open").href = "kaiscore://join#" + token;
+  }
+  addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
